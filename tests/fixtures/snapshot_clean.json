@@ -1,0 +1,40 @@
+{
+  "schema": "byovdguard.snapshot/1",
+  "host": "SF-CLEAN",
+  "collected_at": "2026-12-23T00:00:00Z",
+  "drivers": [
+    {
+      "name": "disk",
+      "display_name": "Disk Driver",
+      "state": "Running",
+      "start_mode": "Boot",
+      "image_path": "\\SystemRoot\\System32\\drivers\\disk.sys",
+      "service_type": "Kernel Driver"
+    },
+    {
+      "name": "Wdf01000",
+      "display_name": "Kernel-Mode Driver Framework",
+      "state": "Running",
+      "start_mode": "Boot",
+      "image_path": "\\SystemRoot\\System32\\drivers\\Wdf01000.sys",
+      "service_type": "Kernel Driver"
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\Windows\\Temp\\note.txt",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 10
+    }
+  ],
+  "device_opens": [],
+  "events": [
+    {
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_id": 6,
+      "event_data": {
+        "ImageLoaded": "C:\\Windows\\System32\\drivers\\disk.sys"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+title: Known Signed Driver Abused as BYOVD (TrueSight.sys) Loaded
+id: 9e5d3a71-4c68-4b2a-8f06-1d7c2e9a5b63
+status: experimental
+description: |
+  Detects the load of the driver hash observed in the SilverFox / ValleyRAT
+  campaign (Adlice Software TrueSight.sys 2.0.2, a legitimate RogueKiller
+  anti-rootkit component abused as BYOVD). Context indicator only: the same
+  component also ships with legitimate Adlice products, so correlate with the
+  service image path, Temp staging and device opens before acting.
+references:
+  - https://github.com/lingxueji587-bot/silverfox
+  - https://github.com/lingxueji587-bot/byovd-guard
+author: byovd-guard
+date: 2026/12/23
+logsource:
+  category: driver_load
+  product: windows
+detection:
+  selection:
+    EventID: 6
+    Hashes|contains: '1DB3FF6E4C3A22A8C34C05328DE28E076564166D06FC8CB8BA00D2276C414F3A'
+  condition: selection
+falsepositives:
+  - Legitimate Adlice RogueKiller / anti-rootkit installations.
+level: medium
+tags:
+  - attack.privilege_escalation
+  - attack.t1068

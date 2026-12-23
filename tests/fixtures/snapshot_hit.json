@@ -1,0 +1,55 @@
+{
+  "schema": "byovdguard.snapshot/1",
+  "host": "SF-HIT",
+  "collected_at": "2026-12-23T00:00:00Z",
+  "drivers": [
+    {
+      "name": "TCLService",
+      "display_name": "TCL Service",
+      "state": "Running",
+      "start_mode": "Auto",
+      "image_path": "C:\\Windows\\Temp\\ranchserv.jpg",
+      "service_type": "Kernel Driver"
+    },
+    {
+      "name": "disk",
+      "display_name": "Disk Driver",
+      "state": "Running",
+      "start_mode": "Boot",
+      "image_path": "\\SystemRoot\\System32\\drivers\\disk.sys",
+      "service_type": "Kernel Driver"
+    }
+  ],
+  "files": [
+    {
+      "path": "C:\\Windows\\Temp\\ranchserv.jpg",
+      "sha256": "1db3ff6e4c3a22a8c34c05328de28e076564166d06fc8cb8ba00d2276c414f3a",
+      "size": 28272
+    }
+  ],
+  "device_opens": [
+    {
+      "device": "\\\\.\\TrueSight",
+      "process": "rundll32.exe",
+      "pid": 4242
+    }
+  ],
+  "events": [
+    {
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_id": 6,
+      "event_data": {
+        "ImageLoaded": "C:\\Windows\\Temp\\x.jpg",
+        "Hashes": "SHA256=AA"
+      }
+    },
+    {
+      "channel": "System",
+      "event_id": 7045,
+      "event_data": {
+        "ServiceName": "Foo",
+        "ServiceFileName": "C:\\Users\\Public\\bar.png"
+      }
+    }
+  ]
+}

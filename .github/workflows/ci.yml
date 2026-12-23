@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install pyyaml
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: CLI smoke
+        run: |
+          python -m byovdguard catalog --json > /dev/null
+          python -m byovdguard scan tests/fixtures/snapshot_clean.json
+          python -m byovdguard wdac --deny-name ranchserv.jpg --audit --out /tmp/policy.xml
+          test -s /tmp/policy.xml
+
+  windows-collector:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collector smoke
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\collectors\collect-byovd.ps1 -OutFile snap.json -Hash -Events
+          if (-not (Test-Path snap.json)) { throw "collector produced no snapshot" }
+          python -m byovdguard scan snap.json --fail-on never

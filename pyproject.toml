@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "byovd-guard"
+version = "0.1.0"
+description = "Detect BYOVD abuse (SilverFox TrueSight profile) in host snapshots and export WDAC deny rules"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "byovd-guard contributors" }]
+keywords = ["byovd", "wdac", "silverfox", "valleyrat", "dfir", "detection"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+byovdguard = "byovdguard.cli:main"
+
+[tool.setuptools]
+packages = ["byovdguard"]
+
+[tool.setuptools.package-data]
+byovdguard = ["data/*.txt"]

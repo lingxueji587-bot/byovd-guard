@@ -1,0 +1,44 @@
+title: BYOVD - Kernel Driver Loaded From Temp Path or Non-Driver Extension
+id: 3f1b8c2e-6a5d-4c47-9c7d-2a8d1f0e5b11
+status: experimental
+description: |
+  Detects a kernel driver being loaded from a temporary or public directory, or
+  from a file whose extension is not a driver extension. The SilverFox /
+  ValleyRAT chain stages Adlice's signed TrueSight.sys as
+  C:\Windows\Temp\ranchserv.jpg and loads it through the TCLService service.
+references:
+  - https://github.com/lingxueji587-bot/silverfox
+  - https://github.com/lingxueji587-bot/byovd-guard
+author: byovd-guard
+date: 2026/12/23
+logsource:
+  category: driver_load
+  product: windows
+detection:
+  selection_ext:
+    EventID: 6
+    ImageLoaded|endswith:
+      - '.jpg'
+      - '.jpeg'
+      - '.png'
+      - '.bmp'
+      - '.gif'
+      - '.tmp'
+      - '.bin'
+      - '.dat'
+      - '.txt'
+      - '.db'
+  selection_path:
+    EventID: 6
+    ImageLoaded|contains:
+      - '\Windows\Temp\'
+      - '\Users\Public\'
+      - '\AppData\Local\Temp\'
+  condition: selection_ext or selection_path
+falsepositives:
+  - Rare legitimate drivers installed outside System32\drivers; verify the signer and context.
+level: high
+tags:
+  - attack.persistence
+  - attack.t1543.003
+  - attack.defense_evasion

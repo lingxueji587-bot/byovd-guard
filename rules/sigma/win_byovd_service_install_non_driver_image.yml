@@ -1,0 +1,44 @@
+title: BYOVD - Service Installed With Non-Driver Image Path
+id: c4a2e7d0-9b1f-4e63-8d35-7f2a6c0b9e42
+status: experimental
+description: |
+  Detects a Windows service installation (System event 7045) whose image path
+  points into a temporary/public directory or uses a non-driver file extension.
+  SilverFox / ValleyRAT registers TCLService (kernel driver, auto start) with
+  the image path C:\Windows\Temp\ranchserv.jpg.
+references:
+  - https://github.com/lingxueji587-bot/silverfox
+  - https://github.com/lingxueji587-bot/byovd-guard
+author: byovd-guard
+date: 2026/12/23
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_ext:
+    EventID: 7045
+    ServiceFileName|endswith:
+      - '.jpg'
+      - '.jpeg'
+      - '.png'
+      - '.bmp'
+      - '.gif'
+      - '.tmp'
+      - '.bin'
+      - '.dat'
+      - '.txt'
+      - '.db'
+  selection_path:
+    EventID: 7045
+    ServiceFileName|contains:
+      - '\Windows\Temp\'
+      - '\Users\Public\'
+      - '\AppData\Local\Temp\'
+  condition: selection_ext or selection_path
+falsepositives:
+  - Legitimate drivers staged by installers in temp directories before a reboot; confirm the path and signer.
+level: high
+tags:
+  - attack.persistence
+  - attack.t1543.003
+  - attack.t1027
